@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BloomPlanner — Вход</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="index.html">BloomPlanner</a>
+      </div>
+    </header>
+
+    <main class="page" style="max-width:560px;">
+      <section class="card">
+        <h2>Вход в аккаунт</h2>
+        <p class="muted">Введите данные, чтобы перейти в «Мой сад».</p>
+        <form id="loginForm" class="form">
+          <input type="email" id="logEmail" placeholder="Email" required>
+          <input type="password" id="logPass" placeholder="Пароль" required>
+          <button class="btn primary" type="submit">Войти</button>
+          <div class="row">
+            <a class="btn secondary" href="index.html">На главную</a>
+            <a class="btn secondary" href="register.html">Зарегистрироваться</a>
+          </div>
+          <div id="loginAlert" class="alert"></div>
+        </form>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

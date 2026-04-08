@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BloomPlanner — Мой сад</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="garden.html">BloomPlanner</a>
+        <nav id="menu" class="menu"></nav>
+      </div>
+    </header>
+
+    <main class="page grid two">
+      <section class="card">
+        <div class="row" style="justify-content:space-between;">
+          <h2>Мой сад</h2>
+          <button id="openAddPlant" class="btn primary">Добавить растение</button>
+        </div>
+        <p class="muted">Пользователь: <span id="welcomeEmail"></span></p>
+        <div id="gardenAlert" class="alert"></div>
+        <div id="plantsList" class="list" style="margin-top:12px;"></div>
+      </section>
+
+      <aside class="card soft">
+        <h3>Краткая статистика</h3>
+        <div class="stat">
+          <div class="muted">Всего растений</div>
+          <div id="plantsCount" style="font-size:1.5rem;font-weight:700;">0</div>
+        </div>
+        <p class="muted" style="margin-top:14px;">Нажмите на карточку растения, чтобы открыть страницу ухода и настроек напоминаний.</p>
+      </aside>
+    </main>
+  </div>
+
+  <div class="modal" id="addPlantModal">
+    <div class="modal-content">
+      <div class="row" style="justify-content:space-between;">
+        <h3 style="margin:0;">Добавить растение</h3>
+        <button id="closeAddPlant" class="btn secondary" type="button">✕</button>
+      </div>
+      <form id="addPlantForm" class="form" style="margin-top:10px;">
+        <input type="text" id="plantName" placeholder="Название растения" required>
+        <div class="row">
+          <button class="btn primary" type="submit">Сохранить</button>
+          <button id="cancelAddPlant" class="btn secondary" type="button">Отмена</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

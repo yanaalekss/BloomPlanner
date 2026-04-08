@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BloomPlanner — Страница растения</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="garden.html">BloomPlanner</a>
+        <nav id="menu" class="menu"></nav>
+      </div>
+    </header>
+
+    <main class="page grid two">
+      <section class="card">
+        <h2 id="plantTitle">Растение</h2>
+        <div class="list">
+          <div class="stat"><b>Последний полив:</b> <span id="lastWater"></span></div>
+          <div class="stat"><b>Следующий полив:</b> <span id="nextWater"></span></div>
+          <div class="stat"><b>Напоминание:</b> <span id="reminderValue"></span></div>
+        </div>
+        <div class="row" style="margin-top:12px;">
+          <button id="markDone" class="btn primary">Отметить как выполнено</button>
+          <button id="openReminder" class="btn secondary">Редактировать напоминание</button>
+        </div>
+        <div id="plantAlert" class="alert"></div>
+      </section>
+
+      <aside class="card soft">
+        <h3>Подсказка</h3>
+        <p class="muted">Ведите уход регулярно: нажимайте «Отметить как выполнено», когда полив или другое действие сделано.</p>
+        <a class="btn secondary" href="garden.html">Назад в «Мой сад»</a>
+      </aside>
+    </main>
+  </div>
+
+  <div class="modal" id="reminderModal">
+    <div class="modal-content">
+      <div class="row" style="justify-content:space-between;">
+        <h3 style="margin:0;">Настройка напоминания</h3>
+        <button id="closeReminder" class="btn secondary" type="button">✕</button>
+      </div>
+      <form id="reminderForm" class="form" style="margin-top:10px;">
+        <select id="frequency">
+          <option value="daily">Каждый день</option>
+          <option value="weekly">Каждую неделю</option>
+          <option value="monthly">Каждый месяц</option>
+        </select>
+        <div class="row">
+          <button class="btn primary" type="submit">Сохранить</button>
+          <button id="cancelReminder" class="btn secondary" type="button">Отмена</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

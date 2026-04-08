@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BloomPlanner — Избранное</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="garden.html">BloomPlanner</a>
+        <nav id="menu" class="menu"></nav>
+      </div>
+    </header>
+    <main class="page">
+      <section class="card">
+        <h2>Избранное</h2>
+        <p class="muted">Здесь находятся сохранённые композиции.</p>
+        <div id="favoritesList" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr));"></div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
