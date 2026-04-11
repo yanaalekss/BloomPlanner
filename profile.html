@@ -14,17 +14,27 @@
         <nav id="menu" class="menu"></nav>
       </div>
     </header>
-    <main class="page" style="max-width:780px;">
-      <section class="card">
+
+    <main class="page">
+
+      <!-- ЦЕНТРАЛЬНЫЙ БЛОК -->
+      <section class="card" style="max-width:900px; margin:4px auto;">
         <h2>Профиль</h2>
-        <p class="muted">Email пользователя</p>
-        <h3 id="profileEmail"></h3>
-        <div class="row" style="margin-top:12px;">
+        <p class="muted">Информация об аккаунте</p>
+
+        <div style="margin-top:20px;">
+          <div class="muted">Email</div>
+          <h3 id="profileEmail"></h3>
+        </div>
+
+        <div class="row" style="margin-top:24px;">
           <button id="logoutBtn" class="btn danger">Выйти</button>
         </div>
       </section>
+
     </main>
   </div>
+
   <script src="app.js"></script>
 </body>
 </html>

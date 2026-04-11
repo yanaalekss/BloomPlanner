@@ -91,6 +91,77 @@ function parseRows(rows) {
   return rows.slice(1);
 }
 
+function normalizeId(value) {
+  return String(value ?? "").trim();
+}
+
+function formatDateTime(value) {
+  if (!value) return "нет данных";
+  const raw = String(value).trim();
+  if (!raw) return "нет данных";
+
+  const parsed = new Date(raw);
+  if (Number.isNaN(parsed.getTime())) return raw;
+
+  const hasTime = raw.includes("T") || /\d{1,2}:\d{2}/.test(raw);
+  if (hasTime) {
+    return parsed.toLocaleString("ru-RU", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  }
+
+  return parsed.toLocaleDateString("ru-RU", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+}
+
+function extractUrl(value) {
+  if (!value) return "";
+  const text = String(value).trim();
+  const imageFormula = text.match(/=IMAGE\(\s*"([^"]+)"/i);
+  if (imageFormula) return imageFormula[1];
+  const plainUrl = text.match(/https?:\/\/[^\s)"']+/i);
+  return plainUrl ? plainUrl[0] : "";
+}
+
+function normalizeImageUrl(rawUrl) {
+  if (!rawUrl) return "";
+  let url = rawUrl.trim();
+
+  const fileMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
+  if (fileMatch) {
+    return `https://drive.google.com/uc?export=view&id=${fileMatch[1]}`;
+  }
+
+  const openMatch = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if (/drive\.google\.com\/open/i.test(url) && openMatch) {
+    return `https://drive.google.com/uc?export=view&id=${openMatch[1]}`;
+  }
+
+  if (/docs\.google\.com/i.test(url) && openMatch) {
+    return `https://drive.google.com/uc?export=view&id=${openMatch[1]}`;
+  }
+
+  return url;
+}
+
+function findCompositionImage(row) {
+  if (!Array.isArray(row)) return "";
+  for (const cell of row.slice(1)) {
+    const extracted = extractUrl(cell);
+    if (!extracted) continue;
+    const normalized = normalizeImageUrl(extracted);
+    if (normalized) return normalized;
+  }
+  return "";
+}
+
 function getReminderMap() {
   return JSON.parse(localStorage.getItem("bp_reminders") || "{}");
 }
@@ -248,9 +319,9 @@ async function initGarden() {
         .map((p) => {
           const id = p[0];
           const name = p[1] || "Без названия";
-          const last = p[4] || "нет данных";
+          const last = formatDateTime(p[4]);
           const reminder = getReminder(id, p[3] || "weekly");
-          const next = nextDateByFrequency(p[4], reminder);
+          const next = formatDateTime(nextDateByFrequency(p[4], reminder));
           return `
             <div class="plant-card">
               <div class="row" style="justify-content:space-between;">
@@ -342,16 +413,16 @@ async function initPlantPage() {
   async function loadOne() {
     try {
       const rows = parseRows(await apiGet("getPlants"));
-      const plant = rows.find((row) => row[0] === id);
+      const plant = rows.find((row) => normalizeId(row[0]) === normalizeId(id));
       if (!plant) {
         setAlert("plantAlert", "Растение не найдено.");
         return;
       }
 
       const name = plant[1] || "Без названия";
-      const last = plant[4] || "нет данных";
+      const last = formatDateTime(plant[4]);
       const reminder = getReminder(id, plant[3] || "weekly");
-      const next = nextDateByFrequency(plant[4], reminder);
+      const next = formatDateTime(nextDateByFrequency(plant[4], reminder));
 
       if (nameEl) nameEl.textContent = name;
       if (lastEl) lastEl.textContent = last;
@@ -410,9 +481,13 @@ async function initCatalog() {
         const id = row[0];
         const title = row[1] || "Композиция";
         const desc = row[2] || "Идея композиции для вдохновения";
+        const imageUrl = findCompositionImage(row);
+        const coverMarkup = imageUrl
+          ? `<img class="composition-cover" src="${escapeHtml(imageUrl)}" alt="${escapeHtml(title)}" loading="lazy" referrerpolicy="no-referrer">`
+          : '<div class="composition-cover"></div>';
         return `
           <div class="composition-card">
-            <div class="composition-cover"></div>
+            ${coverMarkup}
             <h3>${escapeHtml(title)}</h3>
             <p class="muted">${escapeHtml(desc)}</p>
             <button class="btn primary" data-save="${escapeHtml(id)}">Сохранить</button>
@@ -466,9 +541,13 @@ async function initFavorites() {
           const comp = compositionMap[compId] || [];
           const title = comp[1] || `Композиция #${compId}`;
           const desc = comp[2] || "Описание отсутствует";
+          const imageUrl = findCompositionImage(comp);
+          const coverMarkup = imageUrl
+            ? `<img class="composition-cover" src="${escapeHtml(imageUrl)}" alt="${escapeHtml(title)}" loading="lazy" referrerpolicy="no-referrer">`
+            : '<div class="composition-cover"></div>';
           return `
             <div class="composition-card">
-              <div class="composition-cover"></div>
+              ${coverMarkup}
               <h3>${escapeHtml(title)}</h3>
               <p class="muted">${escapeHtml(desc)}</p>
               <button class="btn danger" data-remove="${escapeHtml(favId)}" data-comp="${escapeHtml(compId)}">Удалить</button>
