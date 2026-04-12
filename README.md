@@ -33,7 +33,7 @@
 
 ## 🌐 Демо
 
-Ссылка на приложение: *добавь ссылку с Vercel*
+Ссылка на приложение: https://yanaalekss.github.io/BloomPlanner/index.html
 
 ---
 
